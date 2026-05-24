@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graci.S</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    margin-top:40px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.pergunta{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.alternativa{
+    background:#334155;
+}
+
+.alternativa:hover{
+    background:#475569;
+}
+
+.resultado{
+    text-align:center;
+    font-size:22px;
+    margin-top:20px;
+}
+
+.oculto{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Graci.S</h1>
+
+    <!-- LOGIN -->
+    <div id="loginTela">
+
+        <input type="text" id="usuario" placeholder="Usuário">
+
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="cadastrar()">Cadastrar</button>
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+    <!-- MENU -->
+    <div id="menuTela" class="oculto">
+
+        <h2>Escolha a Matéria</h2>
+
+        <button onclick="iniciarMateria('trabalho')">
+            Direito do Trabalho
+        </button>
+
+        <button onclick="iniciarMateria('etica')">
+            Ética Profissional
+        </button>
+
+        <button onclick="iniciarMateria('civil')">
+            Direito Civil
+        </button>
+
+        <button onclick="iniciarMateria('penal')">
+            Direito Penal
+        </button>
+
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizTela" class="oculto">
+
+        <h2 id="tituloQuestao"></h2>
+
+        <div class="pergunta" id="pergunta"></div>
+
+        <button class="alternativa" id="a"></button>
+        <button class="alternativa" id="b"></button>
+        <button class="alternativa" id="c"></button>
+        <button class="alternativa" id="d"></button>
+
+        <button onclick="finalizarQuiz()">
+            Finalizar Questões
+        </button>
+
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="resultadoTela" class="oculto">
+
+        <div class="resultado" id="resultado"></div>
+
+        <button onclick="voltarMenu()">
+            Voltar ao Menu
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// ====================================
+// USUÁRIO
+// ====================================
+
+let usuarioSalvo = "";
+let senhaSalva = "";
+
+function cadastrar(){
+
+    usuarioSalvo =
+        document.getElementById("usuario").value;
+
+    senhaSalva =
+        document.getElementById("senha").value;
+
+    alert("Cadastro realizado!");
+}
+
+function login(){
+
+    let usuario =
+        document.getElementById("usuario").value;
+
+    let senha =
+        document.getElementById("senha").value;
+
+    if(usuario === usuarioSalvo &&
+       senha === senhaSalva){
+
+        abrirMenu();
+
+    }else{
+
+        alert("Usuário ou senha incorretos");
+    }
+}
+
+function abrirMenu(){
+
+    document.getElementById("loginTela")
+    .classList.add("oculto");
+
+    document.getElementById("menuTela")
+    .classList.remove("oculto");
+}
+
+// ====================================
+// QUESTÕES
+// ====================================
+
+const materias = {
+
+trabalho:[
+
+{
+titulo:"Remuneração",
+pergunta:"O salário é?",
+a:"Toda vantagem econômica",
+b:"Contraprestação paga pelo empregador",
+c:"Apenas benefícios",
+d:"Valor sindical",
+correta:"b"
+},
+
+{
+titulo:"Férias",
+pergunta:"O empregado adquire férias após:",
+a:"6 meses",
+b:"8 meses",
+c:"10 meses",
+d:"12 meses",
+correta:"d"
+},
+{
+titulo: "Remuneração e Salário",
+pergunta: "A remuneração é?",
+a: "Apenas o salário-base",
+b: "Apenas horas extras",
+c: "O genero que engloba salario e outras parcelas",
+d: "Apenas comissoes",
+correta: "c"
+},
+{
+titulo: "Equiparação Salarial",
+    pergunta: "A equiparação salarial esta prevista em qual artigo da CLT?",
+    a: "Art. 482",
+    b: "Art. 461",
+    C: "Art. 477",
+    d: "Art. 7",
+    correta: "b"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "NAO e requisito da equiparacao salarial:",
+    a: "Mesmo empregador",
+    b: "Mesma produtividade",
+    c: "Mesmo estado civil",
+    d: "Mesma perfeicao tecnica",
+    correta: "c"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "A diferenca maxima de tempo na funcao para equiparacao salarial e:",
+    a:  "1 ano",
+    b: "2 anos",
+    c: "4 anos",
+    d: "5 anos",
+    correta: "b"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "A diferenca maxima de tempo na empresa para equiparacao salarial e:",
+    a: "2 anos",
+    b: "3 anos",
+    c: "4 anos",
+    d: "5 anos",
+    correta: "c"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "Contemporaneidade significa:",
+    a: "Trabalhar na mesma cidade",
+    b: "Trabalhar no mesmo horario",
+    c: "Exercicio simultaneo da mesma funcao",
+    d: "Mesmo salario",
+    correta: "c"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "O empregado substituto tera direito ao salario do substituido quando:",
+    a: "A substituicao for definitiva",
+    b: "A substituicao for provisoria e nao eventual",
+    c: "Houver promocao",
+    d: "O empregador quiser",
+    correta: "b"
+},
+{
+    titulo: "Equiparacao Salarial",
+    pergunta: "Quando o cargo estiver vago definitivamente:",
+    a: "O novo empregado tera direito ao salario anterior",
+    b: "O novo empregado tera estabilidade",
+    c: "Nao ha direito automatico ao mesmo salario",
+    d: "O salario deve ser dobrado",
+    correta: "c"
+},
+{
+    titulo:  "Equiparacao Salarial",
+       pergunta: "Um empregado bilingue pode receber salario maior porque:",
+        a: "Trabalha mais horas",
+        b: "Possui maior perfeicao tecnica",
+        c: "Tem estabilidade",
+        d: "Tem cargo de confianca",
+        correta: "b"
+},
+{
+    titulo: "Adicional de Transferencia",
+        pergunta: "O adicional de transferencia corresponde a:",
+        a: "10%",
+        b: "15%",
+        c: "25%",
+        d: "40%",
+        correta: "c"
+},
+{
+    titulo: "Adicional de Transferencia",
+        pergunta: "O adicional de transferencia esta relacionado:",
+        a: "A promocao",
+        b: "A mudanca de localidade de trabalho",
+        c: "A demissao",
+        d: "A estabilidade",
+        correta: "b"
+},
+{
+    titulo: "Adicional de Transferencia",
+        pergunta: "As despesas da transferencia devem ser pagas:",
+        a: "Pelo empregado",
+        b: "Pelo sindicato",
+        c: "Pelo governo",
+        d: "Pelo empregador",
+        correta: "d"
+},
+{
+    titulo: "Adicional de Transferencia",
+        pergunta: "A transferencia do empregado normalmente depende:",
+        a: "De decisao judicial",
+        b: "Da concordancia do empregado",
+        c: "Do sindicato",
+        d: "Do INSS",
+        correta: "b"
+},
+{
+    titulo: "Contrato Intermitente",
+        pergunta: "O contrato intermitente:",
+        a: "Nao precisa ser escrito",
+        b: "Deve ser escrito",
+        c: "E apenas verbal",
+        d: "Nao existe na CLT",
+        correta: "b"
+},
+{
+    titulo: "Contrato Intermitente",
+        pergunta: "No contrato intermitente, a convocacao deve ocorrer com antecedencia minima de:",
+        a: "24 horas",
+        b: "48 horas",
+        c: "3 dias",
+        d: "7 dias",
+        correta: "c"
+},
+{
+    titulo: "Contrato Intermitente",
+        pergunta: "O empregado possui quanto tempo para responder a convocacao?",
+        a: "12 horas",
+        b: "24 horas",
+        c: "48 horas",
+        d: "72 horas",
+        correta: "b"
+},
+{
+    titulo: "Contrato Intermitente",
+        pergunta: "O silencio do empregado na convocacao significa:",
+        a: "Aceite automatico",
+        b: "Justa causa",
+        c: "Recusa tacita",
+        d: "Suspensao contratual",
+        correta: "c"
+},
+{
+    titulo: "Contrato Intermitente",
+        pergunta: "O trabalhador intermitente:",
+        a: "Nao pode ter outro emprego",
+        b: "Pode ter mais de um contrato intermitente",
+        c: "Nao recebe FGTS",
+        d: "Nao possui ferias",
+        correta: "b"
+},
+{
+    titulo:  "Contrato Intermitente",
+        pergunta: "Ao final do periodo trabalhado, o empregado intermitente recebe:",
+        a: "Apenas salario",
+        b: "Apenas FGTS",
+        c: "Remuneracao e verbas proporcionais",
+        d: "Apenas ferias",
+        correta: "c"
+},
+{
+    titulo: "Grupo Economico",
+        pergunta: "O grupo economico gera:",
+        a: "Responsabilidade individual",
+        b: "Responsabilidade solidaria",
+        c: "Nenhuma responsabilidade",
+        d: "Responsabilidade do sindicato",
+        correta: "b"
+},
+{
+    titulo: "Grupo Economico",
+        pergunta: "A mera identidade de socios:",
+        a: "Caracteriza grupo economico automaticamente",
+        b: "Nunca existiu na CLT",
+        c: "Nao caracteriza grupo economico sozinha",
+        d: "Gera estabilidade",
+        correta: "c"
+},
+{titulo: "Grupo Economico",
+        pergunta: "Para existir grupo economico e necessario:",
+        a: "Mesmo endereco apenas",
+        b: "Comunhao de interesses e atuacao conjunta",
+        c: "Mesmo contador",
+        d: "Mesmo sindicato",
+        correta: "b"
+    },
+    {titulo: "Ferias",
+        pergunta: "O empregado adquire ferias apos:",
+        a: "6 meses",
+        b: "8 meses",
+        c: "10 meses",
+        d: "12 meses",
+        correta: "d"
+    },
+    {
+        titulo:"Ferias",
+        pergunta: "Quem falta ate 5 vezes tem direito a:",
+        a: "12 dias",
+        b: "18 dias",
+        c: "24 dias",
+        d: "30 dias",
+        correta: "d"
+    },
+    {
+        titulo: "Ferias",
+        pergunta: "O empregado pode converter em dinheiro:",
+        a: "Todas as ferias",
+        b: "Metade das ferias",
+        c: "1/3 das ferias",
+        d: "Apenas 5 dias",
+        correta: "c"
+    },
+    {
+        titulo: "Ferias",
+        pergunta: "As ferias devem ser pagas:",
+        a: "Apos o retorno",
+        b: "Durante as ferias",
+        c: "Ate 2 dias antes do inicio",
+        d: "No fim do ano",
+        correta: "c"
+    },
+    {
+        titulo:"Ferias",
+        pergunta: "O atraso no pagamento das ferias gera:",
+        a: "Advertencia",
+        b: "Multa sindical",
+        c: "Pagamento em dobro",
+        d: "Suspensao",
+        correta: "c"
+    },
+    {
+        titulo:"Ferias",
+        pergunta: "As ferias podem ser divididas em:",
+        a: "Ate 2 periodos",
+        b: "Ate 3 periodos",
+        c: "Ate 4 periodos",
+        d: "Ate 5 periodos",
+        correta: "b"
+    },
+    {
+        titulo: "Justa Causa",
+        pergunta: "A justa causa esta prevista:",
+        a: "Art. 477 CLT",
+        b: "Art. 7 CF",
+        c: "Art. 482 CLT",
+        d: "Art. 840 CLT",
+        correta: "c"
+    },
+    {
+        titulo:"Justa Causa",
+        pergunta: "Constitui justa causa:",
+        a: "Ferias",
+        b: "Embriaguez em servico",
+        c: "Aviso previo",
+        d: "Equiparacao salarial",
+        correta: "b"
+    },
+    {
+        titulo:"Justa Causa",
+        pergunta: "Desidia significa:",
+        a: "Promocao",
+        b: "Assedio moral",
+        c: "Negligencia no trabalho",
+        d: "Transferencia",
+        correta: "c"
+    },
+    {
+        titulo: "Rescisao Contratual",
+        pergunta: "A dispensa imotivada e:",
+        a: "Pedido de demissao",
+        b: "Demissao sem justa causa",
+        c: "Rescisao indireta",
+        d: "Suspensao",
+        correta: "b"
+        },
+{
+    titulo: "Rescisao Contratual",
+        pergunta: "Na dispensa sem justa causa o empregado recebe:",
+        a: "Apenas saldo salarial",
+        b: "FGTS + multa de 40%",
+        c: "Apenas ferias",
+        d: "Apenas 13",
+        correta: "b"
+},
+{
+    titulo: "Rescisao Contratual",
+        pergunta: "O pedido de demissao:",
+        a: "Da direito ao seguro-desemprego",
+        b: "Da direito a multa de 40%",
+        c: "Nao da direito ao seguro-desemprego",
+        d: "Gera estabilidade",
+        correta: "c"
+    },
+
+    {
+        titulo: "Rescisao Contratual",
+        pergunta: "A rescisao indireta e:",
+        a: "Justa causa do empregado",
+        b: "Justa causa do empregador",
+        c: "Acordo coletivo",
+        d: "Transferencia",
+        correta: "b"
+    },
+
+    {
+        titulo: "Rescisao Contratual",
+        pergunta: "O mutuo acordo:",
+        a: "Da direito ao seguro-desemprego",
+        b: "Nao permite saque do FGTS",
+        c: "Permite saque parcial do FGTS",
+        d: "Impede pagamento de ferias",
+        correta: "c"
+    },
+
+    {
+        titulo: "Aviso Previo",
+        pergunta: "O aviso previo minimo e de:",
+        a: "8 dias",
+        b: "15 dias",
+        c: "30 dias",
+        d: "45 dias",
+        correta: "c"
+    },
+
+    {
+        titulo: "Aviso Previo",
+        pergunta: "O aviso previo pode chegar ao maximo de:",
+        a: "60 dias",
+        b: "75 dias",
+        c: "90 dias",
+        d: "120 dias",
+        correta: "c"
+    },
+
+    {
+        titulo: "Aviso Previo",
+        pergunta: "Durante o aviso previo o empregado pode:",
+        a: "Reduzir 2 horas da jornada",
+        b: "Faltar todos os dias",
+        c: "Trabalhar apenas metade do mes",
+        d: "Nao comparecer ao servico",
+        correta: "a"
+    },
+
+    {
+        titulo: "Estabilidade",
+        pergunta: "A estabilidade da gestante vai ate:",
+        a: "O nascimento",
+        b: "3 meses apos parto",
+        c: "5 meses apos parto",
+        d: "1 ano apos parto",
+        correta: "c"
+    },
+
+    {
+        titulo: "Estabilidade",
+        pergunta: "O membro da CIPA possui estabilidade:",
+        a: "Apenas durante o mandato",
+        b: "Desde a candidatura ate 1 ano apos mandato",
+        c: "Somente apos eleito",
+        d: "Apenas 6 meses",
+        correta: "b"
+    },
+
+    {
+        titulo: "Estabilidade",
+        pergunta: "O empregado acidentado possui estabilidade de:",
+        a: "3 meses",
+        b: "6 meses",
+        c: "12 meses",
+        d: "24 meses",
+        correta: "c"
+    },
+
+    {
+        titulo: "Insalubridade e Periculosidade",
+        pergunta: "A insalubridade possui grau maximo de:",
+        a: "10%",
+        b: "20%",
+        c: "30%",
+        d: "40%",
+        correta: "d"
+    },
+
+    {
+        titulo: "Insalubridade e Periculosidade",
+        pergunta: "A periculosidade corresponde a:",
+        a: "10%",
+        b: "20%",
+        c: "30%",
+        d: "40%",
+        correta: "c"
+    },
+
+    {
+        titulo: "Insalubridade e Periculosidade",
+        pergunta: "A pericia de insalubridade e realizada por:",
+        a: "Sindicato",
+        b: "RH",
+        c: "Medico ou Engenheiro do Trabalho",
+        d: "Juiz",
+        correta: "c"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "EPI significa:",
+        a: "Equipamento Padrao Industrial",
+        b: "Equipamento de Protecao Individual",
+        c: "Empresa de Protecao Industrial",
+        d: "Equipamento Preventivo Interno",
+        correta: "b"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "O EPI deve ser fornecido:",
+        a: "Pelo empregado",
+        b: "Pelo sindicato",
+        c: "Gratuitamente pelo empregador",
+        d: "Pelo INSS",
+        correta: "c"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "EPC significa:",
+        a: "Equipamento de Protecao Coletiva",
+        b: "Equipamento Patronal Coletivo",
+        c: "Equipamento Preventivo Civil",
+        d: "Equipamento de Producao Coletiva",
+        correta: "a"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "Jus postulandi significa:",
+        a: "Direito de estabilidade",
+        b: "Direito de atuar sem advogado na Justica do Trabalho",
+        c: "Direito ao FGTS",
+        d: "Direito ao aviso previo",
+        correta: "b"
+    },
+
+   {
+    titulo: "EPI e EPC",
+    pergunta: "O jus postulandi alcanca o TST?",
+    a: "Sim",
+    b: "Nao",
+    c: "Somente em alguns casos",
+    d: "Apenas com advogado",
+    correta: "b"
+},
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "A peticao inicial trabalhista deve conter:",
+        a: "Apenas o pedido",
+        b: "Apenas assinatura",
+        c: "Pedido certo, determinado e com valor",
+        d: "Somente provas",
+        correta: "c"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "O prazo prescricional para ajuizar reclamacao trabalhista apos a rescisao e de:",
+        a: "1 ano",
+        b: "2 anos",
+        c: "3 anos",
+        d: "5 anos",
+        correta: "b"
+    },
+
+    {
+        titulo: "EPI e EPC",
+        pergunta: "O trabalhador pode cobrar direitos dos ultimos:",
+        a: "2 anos",
+        b: "3 anos",
+        c: "5 anos",
+        d: "10 anos",
+        correta: "c"
+    }
+],
+
+etica:[
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "O processo disciplinar da OAB possui fundamento principal no:",
+    a: "Codigo Penal",
+    b: "Estatuto da Advocacia",
+    c: "Codigo Tributario",
+    d: "Codigo Militar",
+    correta: "b"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "O processo disciplinar pode ser instaurado:",
+    a: "Apenas judicialmente",
+    b: "Apenas por denuncia",
+    c: "De oficio ou por representacao",
+    d: "Apenas pelo STF",
+    correta: "c"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "A representacao deve conter:",
+    a: "Somente assinatura",
+    b: "Apenas CPF",
+    c: "Narracao dos fatos e provas",
+    d: "Apenas testemunhas",
+    correta: "c"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "Quem realiza o julgamento disciplinar e:",
+    a: "STF",
+    b: "Ministerio Publico",
+    c: "Tribunal de Etica e Disciplina",
+    d: "Policia Federal",
+    correta: "c"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "Durante a defesa previa, o representado possui:",
+    a: "Apenas direito ao silencio",
+    b: "Direito ao contraditorio e ampla defesa",
+    c: "Apenas direito de recorrer",
+    d: "Nenhum direito",
+    correta: "b"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "A fase destinada a producao de provas e chamada:",
+    a: "Sentenca",
+    b: "Instrucao processual",
+    c: "Execucao",
+    d: "Recurso",
+    correta: "b"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "Qual das alternativas e uma sancao disciplinar?",
+    a: "Prisao",
+    b: "Pena de morte",
+    c: "Suspensao",
+    d: "Cassacao judicial",
+    correta: "c"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "Uma das finalidades do recurso e:",
+    a: "Encerrar automaticamente o processo",
+    b: "Revisar a decisao disciplinar",
+    c: "Aplicar multa automatica",
+    d: "Suspender a OAB nacional",
+    correta: "b"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "A aplicacao subsidiaria pode envolver:",
+    a: "Processo civil",
+    b: "Somente processo penal",
+    c: "Apenas lei trabalhista",
+    d: "Apenas lei eleitoral",
+    correta: "a"
+},
+
+{
+    titulo: "Etica Profissional",
+    pergunta: "O processo disciplinar busca:",
+    a: "Aplicar pena criminal",
+    b: "Fiscalizar conduta etica profissional",
+    c: "Criar leis",
+    d: "Julgar crimes comuns",
+    correta: "b"
+},
+{
+    titulo: "Ética Profissional",
+    pergunta: "O processo disciplinar busca:",
+    a: "Aplicar pena criminal",
+    b: "Fiscalizar conduta ética profissional",
+    c: "Criar leis",
+    d: "Julgar crimes comuns",
+    correta: "b"
+},
+
+{
+    titulo: "Regulamento Geral",
+    pergunta: "Quem representa a OAB e os advogados?",
+    a: "Tesoureiro",
+    b: "Vice-Presidente",
+    c: "Presidente",
+    d: "Secretário",
+    correta: "c"
+},
+
+{
+    titulo: "Processo Disciplinar",
+    pergunta: "Qual é o primeiro passo do processo disciplinar?",
+    a: "Julgamento",
+    b: "Representação",
+    c: "Recurso",
+    d: "Suspensão",
+    correta: "b"
+},
+
+{
+    titulo: "Conselho Federal",
+    pergunta: "O Conselho Federal é considerado:",
+    a: "Órgão municipal",
+    b: "Órgão estadual",
+    c: "Órgão supremo da OAB",
+    d: "Tribunal criminal",
+    correta: "c"
+},
+
+{
+    titulo: "Tribunal de Ética",
+    pergunta: "A Segunda Câmara trata de assuntos relacionados à:",
+    a: "Direito penal",
+    b: "Ética e disciplina",
+    c: "Direito ambiental",
+    d: "Segurança pública",
+    correta: "b"
+},
+
+{
+    titulo: "Conselhos Seccionais",
+    pergunta: "Os Conselhos Seccionais podem:",
+    a: "Criar leis federais",
+    b: "Julgar crimes comuns",
+    c: "Cassar atos contrários ao Estatuto",
+    d: "Nomear ministros",
+    correta: "c"
+},
+
+{
+    titulo: "TAC",
+    pergunta: "O TAC pode ser aplicado em casos de:",
+    a: "Infrações leves",
+    b: "Crimes hediondos",
+    c: "Processos trabalhistas",
+    d: "Infrações penais",
+    correta: "a"
+},
+
+{
+    titulo: "Suspensão Preventiva",
+    pergunta: "A suspensão preventiva possui natureza:",
+    a: "Civil",
+    b: "Penal",
+    c: "Tributária",
+    d: "Cautelar",
+    correta: "d"
+},
+
+{
+    titulo: "Recursos",
+    pergunta: "O prazo geral para recursos é de:",
+    a: "5 dias",
+    b: "10 dias",
+    c: "15 dias",
+    d: "30 dias",
+    correta: "c"
+},
+
+{
+    titulo: "Primeira Câmara",
+    pergunta: "A Primeira Câmara trata principalmente de:",
+    a: "Direitos dos advogados",
+    b: "Crimes eleitorais",
+    c: "Direito ambiental",
+    d: "Direito tributário",
+    correta: "a"
+}
+],
+
+civil:[
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "A locacao de coisas e o contrato pelo qual o locador cede ao locatario:",
+    a: "A propriedade definitiva do bem",
+    b: "O uso e gozo da coisa mediante remuneracao",
+    c: "A posse permanente sem pagamento",
+    d: "Apenas a guarda do bem",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Qual elemento diferencia a locacao do comodato?",
+    a: "Prazo determinado",
+    b: "Forma escrita",
+    c: "Presenca de remuneracao",
+    d: "Transferencia da posse",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "A locacao e considerada contrato:",
+    a: "Gratuito e unilateral",
+    b: "Bilateral e oneroso",
+    c: "Real e gratuito",
+    d: "Solemne e real",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "No silencio das partes, o prazo da locacao sera:",
+    a: "Determinado em 30 dias",
+    b: "Determinado em 12 meses",
+    c: "Indeterminado",
+    d: "Nulo",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Para imoveis urbanos aplica-se principalmente:",
+    a: "Codigo Penal",
+    b: "Lei 8.245/1991",
+    c: "CLT",
+    d: "CDC",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Conforme o Codigo Civil, o locador deve:",
+    a: "Apenas receber o aluguel",
+    b: "Garantir o uso pacifico da coisa",
+    c: "Pagar contas do locatario",
+    d: "Transferir a propriedade",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Se houver deterioracao da coisa sem culpa do locatario, ele podera:",
+    a: "Perder o contrato automaticamente",
+    b: "Exigir a venda do bem",
+    c: "Pedir reducao do aluguel ou resolver o contrato",
+    d: "Ficar obrigado a comprar o bem",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Quem possui posse direta do bem locado?",
+    a: "Locador",
+    b: "Locatario",
+    c: "Fiador",
+    d: "Cartorio",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Uma obrigacao do locatario e:",
+    a: "Transferir o bem",
+    b: "Pagar pontualmente o aluguel",
+    c: "Registrar o contrato em cartorio",
+    d: "Fornecer seguro ao locador",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Ao final da locacao, o locatario deve:",
+    a: "Ficar com o bem",
+    b: "Vender o bem",
+    c: "Restituir a coisa no estado recebido",
+    d: "Registrar o contrato",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Se o locatario utilizar o bem de forma indevida, o locador pode:",
+    a: "Pedir resolucao do contrato",
+    b: "Ser preso",
+    c: "Transferir o contrato",
+    d: "Nada fazer",
+    correta: "a"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Na locacao por prazo fixo, antes do vencimento o locador:",
+    a: "Pode reaver a coisa livremente",
+    b: "Nao pode reaver sem indenizar o locatario",
+    c: "Pode expulsar o locatario sem aviso",
+    d: "Pode cancelar sem motivo",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "A multa contratual excessiva pode ser:",
+    a: "Aumentada automaticamente",
+    b: "Anulada pelo locador",
+    c: "Reduzida judicialmente",
+    d: "Convertida em prisao",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Terminando o prazo e permanecendo o locatario sem oposicao do locador:",
+    a: "O contrato acaba automaticamente",
+    b: "Presume-se prorrogada a locacao",
+    c: "O bem passa ao locatario",
+    d: "O aluguel deixa de existir",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Se o locatario nao devolver o bem apos notificacao:",
+    a: "Nada acontece",
+    b: "O contrato vira compra e venda",
+    c: "Pagara aluguel arbitrado pelo locador",
+    d: "O contrato e automaticamente renovado",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "A Lei de Locacao regula:",
+    a: "Imoveis urbanos",
+    b: "Apenas imoveis rurais",
+    c: "Somente terrenos agricolas",
+    d: "Bens moveis",
+    correta: "a"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Contrato de locacao superior a 10 anos exige:",
+    a: "Autorizacao policial",
+    b: "Outorga uxoria ou marital",
+    c: "Registro no STF",
+    d: "Homologacao judicial",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "A acao utilizada para reaver o imovel e:",
+    a: "Usucapiao",
+    b: "Mandado de seguranca",
+    c: "Acao de despejo",
+    d: "Acao penal",
+    correta: "c"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "Na locacao por prazo indeterminado, o locatario pode denunciar o contrato:",
+    a: "Somente judicialmente",
+    b: "A qualquer tempo",
+    c: "Somente apos 5 anos",
+    d: "Somente com autorizacao do locador",
+    correta: "b"
+},
+
+{
+    titulo: "Locacao de Coisas",
+    pergunta: "O aluguel pode ser estipulado:",
+    a: "Em moeda estrangeira obrigatoriamente",
+    b: "Com base em salario minimo",
+    c: "Livremente, vedada vinculacao cambial",
+    d: "Sem qualquer limite legal",
+    correta: "c"
+},
+],
+
+penal:[
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O que e prescricao no Direito Penal?",
+    a: "Perda da nacionalidade",
+    b: "Perda do direito de punir do Estado pelo decurso do tempo",
+    c: "Suspensao automatica da pena",
+    d: "Extincao do processo civil",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Segundo o art. 109 do CP, quando a prescricao ocorre em 20 anos?",
+    a: "Quando a pena maxima e inferior a 1 ano",
+    b: "Quando a pena maxima excede 12 anos",
+    c: "Quando a pena e igual a 2 anos",
+    d: "Quando a pena e de multa",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O prazo prescricional inicia-se, em regra:",
+    a: "Da denuncia",
+    b: "Da prisao do acusado",
+    c: "Da consumacao do fato",
+    d: "Da sentenca",
+    correta: "c"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O prazo prescricional reduz-se pela metade quando o agente:",
+    a: "For reincidente",
+    b: "For menor de 21 anos ou maior de 70 anos",
+    c: "Confessar o crime",
+    d: "Possuir emprego fixo",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Nos crimes sexuais contra criancas e adolescentes, o prazo prescricional inicia-se:",
+    a: "Na data do crime",
+    b: "Na maioridade da vitima",
+    c: "Na denuncia",
+    d: "Na condenacao",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "No prazo penal:",
+    a: "Nao se conta o dia inicial",
+    b: "Conta-se apenas dia util",
+    c: "Conta-se o dia inicial",
+    d: "Conta-se apenas horario comercial",
+    correta: "c"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O prazo processual inicia-se:",
+    a: "No mesmo instante do fato",
+    b: "No dia util seguinte a publicacao",
+    c: "Em qualquer domingo",
+    d: "No dia do crime",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O principio da territorialidade determina:",
+    a: "Aplicacao da lei estrangeira",
+    b: "Aplicacao da lei do local do crime",
+    c: "Aplicacao da lei da vitima",
+    d: "Aplicacao da lei do advogado",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O Brasil adotou a territorialidade:",
+    a: "Absoluta",
+    b: "Mitigada ou temperada",
+    c: "Universal",
+    d: "Internacional",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Constitui extensao do territorio nacional:",
+    a: "Somente embaixadas",
+    b: "Navios e aeronaves publicos brasileiros",
+    c: "Territorio estrangeiro",
+    d: "Apenas consulados",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "A extraterritorialidade consiste:",
+    a: "Na aplicacao da lei estrangeira no Brasil",
+    b: "Na aplicacao da lei brasileira fora do territorio nacional",
+    c: "Na anulacao da pena",
+    d: "Na deportacao do agente",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O principio da especialidade determina:",
+    a: "Aplicacao da lei geral",
+    b: "Aplicacao da lei especial sobre a geral",
+    c: "Aplicacao da pena mais grave",
+    d: "Aplicacao simultanea das normas",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Pelo principio da consuncao:",
+    a: "A norma subsidiaria prevalece",
+    b: "O fato mais grave absorve o menos grave",
+    c: "As penas se somam",
+    d: "O crime deixa de existir",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Crime progressivo ocorre quando:",
+    a: "O agente pratica varios crimes sem vontade",
+    b: "O agente realiza varios atos para atingir um unico resultado",
+    c: "O crime e culposo",
+    d: "O agente age em legitima defesa",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "No crime complexo:",
+    a: "Existe apenas uma contravencao",
+    b: "Dois ou mais crimes formam um novo delito",
+    c: "Nao existe violencia",
+    d: "Nao ha pena prevista",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O principio da subsidiariedade estabelece:",
+    a: "Prevalencia da norma primaria",
+    b: "Prevalencia da norma secundaria",
+    c: "Anulacao das normas",
+    d: "Aplicacao da lei estrangeira",
+    correta: "a"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "O principio da alternatividade ocorre quando:",
+    a: "Varios crimes geram varias penas",
+    b: "Varias condutas configuram um unico crime",
+    c: "A pena e anulada",
+    d: "O crime e impossivel",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "A extradicao e:",
+    a: "A expulsao automatica de estrangeiro",
+    b: "A entrega de acusado ou condenado a outro Estado",
+    c: "A concessao de cidadania",
+    d: "A anulacao da pena",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "Pelo principio da especialidade na extradicao:",
+    a: "O extraditado pode responder por qualquer crime",
+    b: "O extraditado so pode ser julgado pelo fato que motivou a extradicao",
+    c: "O processo e anulado",
+    d: "O crime deixa de existir",
+    correta: "b"
+},
+
+{
+    titulo: "Teoria Juridica do Direito Penal",
+    pergunta: "A imunidade diplomatica protege:",
+    a: "Qualquer estrangeiro",
+    b: "Representantes diplomaticos",
+    c: "Somente turistas",
+    d: "Apenas militares",
+    correta: "b"
+},
+]
+
+};
+
+// ====================================
+// CONTROLE QUIZ
+// ====================================
+
+let materiaAtual = [];
+let indice = 0;
+let corretas = 0;
+let erradas = 0;
+
+function iniciarMateria(nome){
+
+    materiaAtual = materias[nome];
+
+    indice = 0;
+    corretas = 0;
+    erradas = 0;
+
+    document.getElementById("menuTela")
+    .classList.add("oculto");
+
+    document.getElementById("quizTela")
+    .classList.remove("oculto");
+
+    mostrarQuestao();
+}
+
+function mostrarQuestao(){
+
+    if(indice >= materiaAtual.length){
+
+        finalizarQuiz();
+        return;
+    }
+
+    let q = materiaAtual[indice];
+
+    document.getElementById("tituloQuestao")
+    .innerText = q.titulo;
+
+    document.getElementById("pergunta")
+    .innerText = q.pergunta;
+
+    document.getElementById("a")
+    .innerText = "A) " + q.a;
+
+    document.getElementById("b")
+    .innerText = "B) " + q.b;
+
+    document.getElementById("c")
+    .innerText = "C) " + q.c;
+
+    document.getElementById("d")
+    .innerText = "D) " + q.d;
+
+    document.getElementById("a").onclick =
+        () => responder("a");
+
+    document.getElementById("b").onclick =
+        () => responder("b");
+
+    document.getElementById("c").onclick =
+        () => responder("c");
+
+    document.getElementById("d").onclick =
+        () => responder("d");
+}
+
+function responder(letra){
+
+    let q = materiaAtual[indice];
+
+    if(letra === q.correta){
+
+        corretas++;
+        alert("Questão Correta!");
+
+    }else{
+
+        erradas++;
+        alert(
+            "Questão Errada!\nResposta: "
+            + q.correta.toUpperCase()
+        );
+    }
+
+    indice++;
+
+    mostrarQuestao();
+}
+
+function finalizarQuiz(){
+
+    document.getElementById("quizTela")
+    .classList.add("oculto");
+
+    document.getElementById("resultadoTela")
+    .classList.remove("oculto");
+
+    let total = corretas + erradas;
+
+    let porcentagem = 0;
+
+    if(total > 0){
+
+        porcentagem =
+        ((erradas / total) * 100).toFixed(2);
+    }
+
+    let status = porcentagem >= 60
+        ? "REPROVADA"
+        : "APROVADA";
+
+    document.getElementById("resultado")
+    .innerHTML = `
+
+        <p>Corretas: ${corretas}</p>
+
+        <p>Erradas: ${erradas}</p>
+
+        <p>Erros: ${porcentagem}%</p>
+
+        <h2>${status}</h2>
+
+    `;
+}
+
+function voltarMenu(){
+
+    document.getElementById("resultadoTela")
+    .classList.add("oculto");
+
+    document.getElementById("menuTela")
+    .classList.remove("oculto");
+}
+
+</script>
+
+</body>
+</html>
